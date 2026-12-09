@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教你炒股票 67：线段的划分标准 (2007-08-01 22:31:55)</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#2b2b2b;--muted:#777;--accent:#8a3b2e;--line:#e5e0d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Georgia,serif;line-height:1.85;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:32px 24px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.top a{color:var(--accent);text-decoration:none}
+.top a:hover{text-decoration:underline}
+h1{font-size:26px;line-height:1.4;color:var(--accent);margin:0 0 28px;font-weight:700}
+.content h1,.content h2,.content h3{color:var(--accent);line-height:1.45}
+.content h1{font-size:23px;margin:34px 0 14px}
+.content h2{font-size:20px;margin:30px 0 12px}
+.content h3{font-size:18px;margin:24px 0 10px}
+.content p{margin:0 0 18px}
+.content img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.content a{color:var(--accent)}
+.content table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px}
+.content td,.content th{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.nav{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.nav a{color:var(--accent);text-decoration:none;max-width:45%}
+.nav a:hover{text-decoration:underline}
+.nav .disabled{color:#bbb}
+/* index */
+.index-head{text-align:center;padding:36px 0 10px}
+.index-head h1{font-size:30px;margin:0 0 8px;border:0}
+.index-head p{color:var(--muted);font-size:15px;margin:0}
+.list{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.list li{margin:0}
+.list a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px;transition:.15s}
+.list a:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(138,59,46,.12);transform:translateY(-1px)}
+.num{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;flex:0 0 auto}
+.ttl{line-height:1.5}
+@media(max-width:600px){.wrap{padding:20px 16px 60px}body{font-size:16px}.list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span><a href="index.html">← 返回目录</a></span><span>第 69 / 112 章</span></div>
+<h1>教你炒股票 67：线段的划分标准 (2007-08-01 22:31:55)</h1>
+<div class="content"><p>笔的划分标准在前面已经严格给出，因此，下一关键问题，就是如何划分线段。下面，给出类似笔划分，但有重大区别的划分标准。用 S 代表向上的笔，X 代表向下的笔。那么所有的线段，无非两种：一、从向上笔开始；二、从向下笔开始。简单起见，以向上笔开始的线段为例子说划分的标准。</p>
+<p>以向上笔开始的线段，可以用笔的序列表示：S1X1S2X2S3X3…SnXn。容易证明，任何 Si 与 Si+1 之间，一定有重合区间。而考察序列 X1X2…Xn，该序列中，Xi 与 Xi+1 之间并不一定有重合区间，因此，这序列更能代表线段的性质。</p>
+<p>定义：序列 X1X2…Xn 成为以向上笔开始线段的特征序列；序列 S1S2…Sn 成为以向下笔开始线段的特征序列。特征序列两相邻元素间没有重合区间，称为该序列的一个缺口。</p>
+<p>关于特征序列，把每一元素看成是一 K 线，那么，如同一般 K 线图中找分型的方法，也存在所谓的包含关系，也可以对此进行非包含处理。经过非包含处理的特征序列，成为标准特征序列。以后没有特别说明，特征序列都是指标准特征序列。</p>
+<p>参照一般 K 线图关于顶分型与底分型的定义，可以确定特征序列的顶和底。注意，以向上笔开始的线段的特征序列，只考察顶分型；以向下笔开始的线段，只考察底分型。</p>
+<p>在标准特征序列里，构成分型的三个相邻元素，只有两种可能：</p>
+<p>第一种情况:</p>
+<p>特征序列的顶分型中，第一和第二元素间不存在特征序列的缺口，那么该线段在该项分型的高点处结束，该高点是该线段的终点；特征序列的底分型中，第一和第二元素间不存在特征序列的缺口，那么该线段在该底分型的低点处结束，该低点是该线段的终点；</p>
+<p>第二种情况:</p>
+<p>特征序列的顶分型中，第一和第二元素间存在特征序列的缺口，如果从该分型最高点开始的向下一笔开始的序列的特征序列出现底分型，那么该线段在该项分型的高点处结束，该高点是该线段的终点；特征序列的底分型中，第一和第二元素间存在特征序列的缺口，如果从该分型最低点开始的向上一笔开始的序列的特征序列出现顶分型，那么该线段在该底分型的低点处结束，该低点是该线段的终点；</p>
+<p>强调，在第二种情况下，后一特征序列不一定封闭前一特征序列相应的缺口，而且，第二个序列中的分型，不分第一二种情况，只要有分型就可以。</p>
+<p>上面两种情况，就给出所有线段划分的标准。显然，出现特征序列的分型，是线段结束的前提条件。本课，就是把前面“线段破坏的充要条件就是被另一个线段破坏”精确化了。因此，以后关于线段的划分，都以此精确的定义为基础。</p>
+<p>这个定义有点复杂，首先请先搞清楚特征序列，然后搞清楚标准特征序列，然后是标准特征序列的顶分型与底分型。而分型又以分型的第一元素和第二元素间是否有缺口分为两种情况。一定要把这逻辑关系搞清楚，否则一定晕倒。</p>
+<p>显然，按照这个划分，一切同一级别图上的走势都可以唯一地划分为线段的连接，正如一切同一级别图上的走势都可以唯一地划分笔的连接。有了这两个基础，那么整个中枢与走势类型的递归体系就可以建立起来。这是基础的基础，请务必搞清楚，否则肯定学不好。</p>
+<p>最后，尽量画点图，让各位分清楚上面的一些概念，但最好把定义看清楚，这才是真正理解，图只是一个辅助。前两个图形中标出了线段的划分。</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/bd3392c9b8aecf17e9410c7f700ffd0eb510314ca5db91f558ee02ad55f9286e.jpg" /></p>
+<p>第一种情况: 特征序列的顶分型中, 第一和第二元素间不存在特征序列的缺口, 那么该线段在该顶分型的高点处结束, 该高点是该线段的终点; 特征序列的底分型中, 第一和第二元素间不存在特征序列的缺口, 那么该线段在该底分型的低点处结束, 该低点是该线段的终点;</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/d0e3af49d2e30917567a1810e8eaa777372b1b48d8c15fa41aed55da95019708.jpg" /></p>
+<p>第一种情况特征序列顶分型</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/3accc88e35388e1d2e4145c2f3a1f275e4df4365ee79333600ca175008ca93ec.jpg" /></p>
+<p>第一种情况特征序列底分型</p>
+<h2>第二种情况：</h2>
+<p>特征序列的顶分型中，第一和第二元素间存在特征序列的缺口，如果从该分型最高点开始的向下一笔开始的序列的特征序列出现底分型，那么该线段在该顶分型的高点处结束，该高点是该线段的终点；</p>
+<p>特征序列的底分型中，第一和第二元素间存在特征序列的缺口，如果从该分型最低点开始的向上一笔开始的序列的特征序列出现顶分型，那么该线段在该底分型的低点处结束，该低点是该线段的终点；</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/18bd896addff2d0a5d65a89fd8cd7455b2becc17c2d5147fe108856f34e3f1ba.jpg" /></p>
+<p>缠中说禅</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/39b9c12b9581d99d210c1291ef17ae483a67cd1cfd67e59256c125930e027486.jpg" /></p>
+<h2>缠中说禅</h2>
+<p>2007-09-19 16:40:03 </p>
+<p>补充一句，上图里的3，没有新高，对于原线段来说，就等于笔里面，顶接着一个更高的顶，前面那个就不算了。所以，3对于原线段就不算一个顶，34，不看成是特征序列的元素。</p></div>
+<div class="nav"><a href="chapter_068.html">← 上一章：教你炒股票 66：主力资金的食物链（2007-07-30 22:42:05）</a><a href="chapter_070.html">下一章：教你炒股票 68：走势预测的精确意义 (2007-08-05 10:36:28) →</a></div>
+</div>
+</body>
+</html>

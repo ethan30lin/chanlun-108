@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教你炒股票 71：线段划分标准的再分辨(2007-08-16 23:02:06)</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#2b2b2b;--muted:#777;--accent:#8a3b2e;--line:#e5e0d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Georgia,serif;line-height:1.85;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:32px 24px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.top a{color:var(--accent);text-decoration:none}
+.top a:hover{text-decoration:underline}
+h1{font-size:26px;line-height:1.4;color:var(--accent);margin:0 0 28px;font-weight:700}
+.content h1,.content h2,.content h3{color:var(--accent);line-height:1.45}
+.content h1{font-size:23px;margin:34px 0 14px}
+.content h2{font-size:20px;margin:30px 0 12px}
+.content h3{font-size:18px;margin:24px 0 10px}
+.content p{margin:0 0 18px}
+.content img{max-width:100%;height:auto;display:block;margin:22px auto;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.content a{color:var(--accent)}
+.content table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px}
+.content td,.content th{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.nav{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+.nav a{color:var(--accent);text-decoration:none;max-width:45%}
+.nav a:hover{text-decoration:underline}
+.nav .disabled{color:#bbb}
+/* index */
+.index-head{text-align:center;padding:36px 0 10px}
+.index-head h1{font-size:30px;margin:0 0 8px;border:0}
+.index-head p{color:var(--muted);font-size:15px;margin:0}
+.list{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.list li{margin:0}
+.list a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px;transition:.15s}
+.list a:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(138,59,46,.12);transform:translateY(-1px)}
+.num{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;flex:0 0 auto}
+.ttl{line-height:1.5}
+@media(max-width:600px){.wrap{padding:20px 16px 60px}body{font-size:16px}.list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span><a href="index.html">← 返回目录</a></span><span>第 73 / 112 章</span></div>
+<h1>教你炒股票 71：线段划分标准的再分辨(2007-08-16 23:02:06)</h1>
+<div class="content"><p>虽然 67 课已经给出了线段划分的标准，但由于那里用的是比较抽象的类数学语言，所以理解上可能还有困难，因此，逐一进行再分辨。</p>
+<p>首先要分辨的，是特征序列中元素的包含关系。注意，特征序列的元素包含关系，首先的前提是这元素都在一特征序列里，如果两个不同的特征序列之间的元素，讨论包含关系是没意义的。显然，特征序列的元素的方向，和其对应的段的方向是刚好相反的，例如，一个向上段后接着一个向下段，前者的特征序列元素是向下的，后者是向上的，因此，根本也不可能存在包含的可能。</p>
+<p>那么，为什么可以定义特征序列的分型呢？因为在实际判断中，在前一段没有被笔破坏时，依然不能定义后特征序列的元素，这时候，当然可以存在前一特征序列的分型，这时候，由于还在同一特征序列中，因此，序列元素的包含关系是可以成立的；而当前一段被笔破坏时，显然，最早破坏的一笔如果不是转折点开始的第一笔，那么，特征序列的分型结构也能成立，因为在这种情况下，转折点前的最后一个特征序列元素与转折点后第一个特征元素之间肯定有缺口，而且后者与最早破坏那笔肯定不是包含关系，否则该缺口就不可能被封闭，破坏那笔也就不可能破坏前一线段的走势。这里的逻辑关系很明确的，线段要被笔破坏，那么必须其最后一个特征序列的缺口被封闭，否则就不存在被笔破坏的情况。</p>
+<p>那么，现在只剩下最后一种情况，就是最早破坏那笔就是转折点下来的第一笔，这种情况下，这一笔，如果后面延伸出成为线段的走势，那么这一笔就属于中间地带，既不能说是前面一段的特征序列，更不能说是后一段的特征序列，在这里情况下，即使出现似乎有特征序列的包含关系的走势，也不能算，因为，这一笔不是严格地属于前一段的特征序列，属于待定状态，一旦该笔延伸出三笔以上，那么新的线段就形成了，那时候谈论前一线段特征序列的包含关系就没意义了。</p>
+<p>总之，上面说得很复杂，其实就是一句话，特征序列的元素要探讨包含关系，首先必须是同一特征序列的元素，这在理论上十分明确的。</p>
+<p>从上面的分析就可以知道，从转折点开始，如果第一笔就破坏了前线段，进而该笔延伸出三笔来，其中第三笔破点第一笔的结束位置，那么，新的线段一定形成，前线段一定结束。</p>
+<p>这种情况还有更复杂一点的情况，就是第三笔完全在第一笔的范围内，这样，这三笔就分不出是向上还是向下，这样也就定义不了什么特征序列，为什么？因为特征序列是和走势相反的，而走势连方向都没有，那怎么知道哪个元素属于特征序列？这种情况，无非两种最后的结果：1、最终还是先破了第一笔的结束位置，这时候，新的线段显然成立，旧线段还是被破坏了；2、最终，先破第一笔的开始位置，这样，旧线段只被一笔破坏，接着就延续原来的方向，那么，显然旧线段依然延续，新线段没有出现。</p>
+<p>在 67 课里，把线段的划分分为两种情况，显然，分清楚是哪种情况，对划分线段十分关键。其实，在那里已经把问题说得很清楚，判断的标准只有一个，就是特征序列的分型中，第一和第二元素间不存在特征序列的缺口。从上面的分析可以知道，这个分型结构中所谓特征序列的元素，其实是站在假设旧线段没被破坏的角度说的，而就像所有的分型一样，就算是一般 K 线的，都是前后两段走势的分水岭、连接点。这和包含的情况不同，包含的关系是对同一段说的，而分型，必然是属于前后的，这时候，在构成分型的元素里，如果线段被最终破坏，那后面的元素肯定不是特征序列里的，也就是说，这时候，分型右侧的元素肯定不属于前后任何一段的特征序列。</p>
+<p>这个道理其实很明白，例如前一段是向上的，那么特征序列元素是向下的，而在顶分型的右侧元素，如果最终真满足破坏前线段的要求，那么后线段的方向就是向下的，其特征序列就是向上的，而顶分型的右侧元素是向下的，显然不属于后一段的特征元素，而该项分型的右侧元素又属于后一段，那么显然更不是前一段的特征元素。所以，对于顶分型的右侧特征元素，只是一般判断方面的一种方便的预设，就如同几何里面，添加辅助线去证明问题一样，辅助线不属于图形本身，就如同顶分型的右侧特征元素其实不一定属于任何的特征元素，但对研究有帮助，当然是要大力去用的，如此而已。</p>
+<p>其实，线段的划分，都是可以当下完成的，无非是如下的程序：假设某转折点是两线段的分界点，然后对此用线段划分的两种情况去考察是否满足，如果满足其中一种，那么这点就是真正的线段的分界点；如果不满足，那就不是，原来的线段依然延续，就这么简单。</p>
+<p>特征序列的分型中，第一元素就是以该假设转折点前线段的最后一个特征元素，第二个元素，就是从这转折点开始的第一笔，显然，这两者之间是同方向的，因此，如果这两者之间有缺口，那么就是第二种情况，否则就是第一种，然后根据定义来考察就可以。</p>
+<p>这里还要强调一下包含的问题，上面的分析知道，在这假设的转折点前后那两元素，是不存在包含关系的，因为，这两者已经被假设不是同一性质的东西，不一定是同一特征序列的；但假设的转折点后的顶分型的元素，是可以应用包含关系的。为什么？因此，这些元素间，肯定是同一性质的东西，或者就是原线段的延续，那么就同是原线段的特征序列中，或者就是新线段的非特征序列中，反正都是同一类的东西，同一类的东西，当然可以考察包含关系。</p>
+<p>估计看了上面的话，很多人更晕了。下面有几个图，各位可以仔细揣摩一下。但最好还是习惯从定义出发。另外，大盘网友问到的那个图，显然，根据定义，是两个线段，而今天42-44的分段，显然也是成立的。</p>
+<p>注意，下图最后一个有问题，请看课程81里的更正说明。</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/896fa475c8a4bd19c7effd451900ce39c1abd7a4d06bbb0ae66c737c509edcf8.jpg" /></p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/5ee670f7008bd4caf5633c1f32eab551470065390f4856dd5fa3ec403b007a9c.jpg" /></p>
+<h2>第一种情况，分型第一、二元素间没有缺口</h2>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/724cf2ec19449ce38a3ce70196bae9d50b43e6f8552696426a52d5694cded0dd.jpg" /></p>
+<p>第一笔破坏后先破第一笔结束点形成新线段</p>
+<p>第一笔破坏后先破第一笔开始点旧线段延续</p>
+<p>第二种情况，分型第一、二元素间有缺口</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/0fd514efe3a0906f94c5b30c8e130cfebb1aa3f855a7b7ca5972917c185446df.jpg" /></p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/ad96f48900b695ec8f1165a7b117dbc3fb6d039e3524b63c4fdd72463239c476.jpg" /></p>
+<p>第二个向下线段后出现了笔破坏，按照刚才说的那个向上的线段是不成立的因为没有选择方向，对不还在里面包含着呢。这种图形在实际中很常见，为什么用这种方法处理？我们知道线段是为了反映走势，如果我们忽视这个笔破坏一直等到选择放方向，譬如一直到那个破坏笔开始点才选择，是不是线段就不能</p>
+<p>发硬走势了呢。所以遇到这种破坏很厉害的笔（把前面整个线段都包着了）的就采取如上处理方式。你按照定义来当然也可以，只不过会遇到很多问题。</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/d34c7dee23faf0e0764a5d8d12aa454f2feca0f3b4a019a9506ef4bb124d9cfa.jpg" /></p>
+<p>一定要注意，对于第二种情况的第二特征序列的分型判断，必须严格按照包含关系的处理来，这里不存在第一种情况中的假设分界点两边不能进行包含关系处理的要求。为什么？因为在第一种情况中，如果分界点两边出现特征序列的包含关系，那证明对原线段转折的力度特别大，那当然不能用包含关系破坏这种力度的呈现。而在第二种情况的第二特征序列中，其方向是和原线段一致，包含关系的出现，就意味着原线段的能量意味着对原线段转折的能量不足，当然就必须按照包含关系来。</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/0d586e91638abba2085262a724055f4d391bdea34ff4caf6868c646836b5bf03.jpg" /></p>
+<p>注意这两个图的不同处理方式f图后面那个粉色笔然后下来的低点不一样。对于这种第二种情况后出现看似底分型，但特征序列有包含的，处理原则就是底分型取“低低”形成新笔，f图取“低低”没法画线了就用后一根代替了。注意这和前面说的“高高”处理不一样啊。</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/b4d165c4324402b0f4812704e1b549876f01378df429d0d0aee931e65426a902.jpg" /></p>
+<p>(a)</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/d4955e9f82d083f07a2b0cd6b34283888d0310003429cd8b9d055f51bc83475e.jpg" /></p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/7ea47e41c7f2cad651bce8f1411b6697ab49815335f12444cbca953b42d1972f.jpg" /></p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/adcc542a97a415f488f99a860f3ae46446c0300f590355d00912a37b7d91cfba.jpg" /></p>
+<p>(c)</p>
+<p>(b)</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/cf3dc0ed5e081bdd34b7a9e8e32894eb62fd20bef177a6475a811a2933e0985c.jpg" /></p>
+<p>(d)</p>
+<p>(e)</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/2aa1315e826b2aae1f17b0098eecff9a5e1d974029c89575366bf60a1702cb6d.jpg" /></p>
+<p>(1)</p>
+<p>注意：a是最标准的情况，b是笔破坏c、d是笔破坏后的包含。图中出现红色虚线都是笔包含处理后的“新笔”，蓝色是线段。</p>
+<h2>(2) 向上笔开始的线段（第二种情况 6 个图）</h2>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/d1afee8df5d325a23f26e81c7912d1fa9aa8d45e5736438cea887a35a7eb4cd9.jpg" /></p>
+<p>(6)</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/f9794603c7df0b1126a0addf17952f4e7a7f4632a0ab2e9ca5c3af78d59d4737.jpg" /></p>
+<p>(b)</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/6dbdd219ee818dd6f5c2b8b3e1d45fd520ff8ae34ce3a2786c2e10594fb9b813.jpg" /></p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/813debb593878020d60547a3b59c349fd0d802ead751ff9771cf47353ac00023.jpg" /></p>
+<p>同样：a是最标准的情况。以上12个图基本上是涵盖了目前所有的情况！</p>
+<p>(1)</p>
+<p>(c)</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/0858987fa20491a8e64234437f93a7bdc944cfbea9488f01471c7a90bec40025.jpg" /></p>
+<p>(d)</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/28ed6ab808e363b74d424f6f6c7f6094dbb71980f67d620d667526f6fbe20f0a.jpg" /></p>
+<h2>二、包含关系的处理</h2>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/8c01e43113954607b920fb90a0976d7423ece47aa4843b5a08ca9f83739b6d53.jpg" /></p>
+<p>(c)</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/43875c4632511fcfa87a435af6e85328f36ab4c0b9da7c6b9ffabe3fd460f4b1.jpg" /></p>
+<p>(d)</p>
+<p>现在只剩下最后一种情况，就是最早破坏那笔就是转折点下来的第一笔，这种情况下，这一笔，如果后面延伸出成为线段的走势，那么这一笔就属于中间地带，既不能说是前面一段的特征序列，更不能说是后一段的特征序列，在这里情况下，即使出现似乎有特征序列的包含关系的走势，也不能算，因为，这一笔不是严格地属于前一段的特征序列，属于待定状态。</p>
+<p>这种情况还有更复杂一点的情况，就是第三笔完全在第一笔的范围内，这样，这三笔就分不出是向上还是向下，这样也就定义</p>
+<p>不了什么特征序列。因为特征序列是和走势相反的，而走势连方向都没有，那怎么知道哪个元素属于特征序列？这种情况，无非两种最后的结果：1、最终还是先破了第一笔的结束位置，这时候，新的线段显然成立，旧线段还是被破坏了；2、最终，先破第一笔的开始位置，这样，旧线段只被一笔破坏，接着就延续原来的方向，那么，显然旧线段依然延续，新线段没有出现。</p>
+<p>对于这种出现了破坏笔后再有构成顶分型的第三个特征序列包含在那个破坏笔中，向上线段（冲点的）就把这个包含处理为取两者的“高高”形成“新笔”。当然你也可以不用理他，只看最后的突破方向也行，我在这里说的是原则，处理后更清晰而已。对于第二种情况也采取这种处理方式，也就是往前包含都这样干，不分第一、第二种情况。（心禅</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/c20ccf6ae8d498d035863ad8b073be5fafedc078a566f4e7ae50c1cc6a6d696f.jpg" /></p>
+<p>(4)</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/535bfead49a4ba7dc5c365185a745e7e97e598b404861fc173f186db8e61232d.jpg" /></p>
+<p>(4)</p>
+<p>这种类型的包含要记住，是前面包含了后面的。等一下还有后面包含前面的，处理原则完全不同！</p>
+<p>注意下图区别，这个不要包含处理的，后图是第二种情况要包含处理的。</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/dcf3f7e5f943821f4782a8709f89ad600b484079aeaaf1a73d0f65c9aff9ad58.jpg" /></p>
+<p>(e)</p>
+<p><img loading="lazy" alt="image" src="https://cdn-mineru.openxlab.org.cn/result/2026-12-09/4adeaf14-9bdb-4e6b-8f67-a116f3c1cd32/c11be72e6a8e40fe10119cc9cd5dd25dd0094fbb481b496aa9bc10256a702f94.jpg" /></p></div>
+<div class="nav"><a href="chapter_072.html">← 上一章：教你炒股票 70：一个教科书式走势的示范分析 (2007-08-15 22:41:35)</a><a href="chapter_074.html">下一章：教你炒股票 72：本 ID 已有课程的再梳理 (2007-08-21 22:37:20) →</a></div>
+</div>
+</body>
+</html>
